@@ -1,11 +1,8 @@
 import Header from "./Header";
 import Info from "./Info";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import localFont from "next/font/local";
 import ContactOverlay from "./ContactOverlay";
-import Selector from "./Selector";
-import { useRouter } from "next/router";
-import Loader from "./Loader";
 import { GSAPProvider } from "@/context/GSAPContext";
 
 const libreBaskerVille = localFont({
@@ -103,9 +100,6 @@ export const neueHaasDisplay = localFont({
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const [activeInfo, setActiveInfo] = useState<boolean>(false);
   const [activeContact, setActiveContact] = useState<boolean>(false);
-  const router = useRouter();
-
-  const selectorBlackBoxRef = useRef<HTMLDivElement>(null);
 
   return (
     <GSAPProvider>
@@ -116,13 +110,6 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           setActiveInfo={setActiveInfo}
           setActiveContact={setActiveContact}
         />
-        <div
-          ref={selectorBlackBoxRef}
-          // data-active={router.pathname === "/"}
-          className="pointer-events-none fixed inset-0 z-48 block h-full w-full bg-black"
-        />
-
-        <Selector blackBoxRef={selectorBlackBoxRef} />
 
         <Info activeInfo={activeInfo} setActiveInfo={setActiveInfo} />
         <ContactOverlay

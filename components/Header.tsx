@@ -68,7 +68,7 @@ const Header: React.FC<Props> = ({ setActiveInfo, setActiveContact }) => {
       <header
         data-black={pathname.includes("/projects")}
         data-lighter={isFilterActive}
-        className="fixed inset-0 z-40 flex w-full items-center justify-between self-start p-5 text-white data-[black='true']:text-black lg:grid-cols-3 lg:pb-20 2xl:p-9 2xl:pb-20"
+        className="pointer-events-none fixed inset-0 z-40 flex w-full items-center justify-between self-start p-5 text-white data-[black='true']:text-black lg:grid-cols-3 lg:pb-20 2xl:p-9 2xl:pb-20"
       >
         <div
           data-black={pathname.includes("/projects")}
