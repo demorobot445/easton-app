@@ -244,7 +244,7 @@ export default function DynamicIndex({
         href="/projects"
         onClick={() => filterTl.current?.reversed(false)}
         data-positive-index={selectedIndex === null}
-        className="pointer-events-auto fixed top-5 right-0 flex h-7 cursor-pointer items-center justify-center px-4 text-xs font-medium text-white uppercase opacity-100 data-[disable='true']:pointer-events-none data-[disable='true']:opacity-0 data-[positive-index='true']:z-40 sm:px-5 lg:text-base 2xl:top-9"
+        className="pointer-events-auto fixed top-5 right-2 flex h-7 cursor-pointer items-center justify-center px-4 text-xs font-medium text-black uppercase opacity-100 data-[disable='true']:pointer-events-none data-[disable='true']:opacity-0 data-[positive-index='true']:z-40 sm:px-5 lg:text-base 2xl:top-9"
       >
         <span className="mt-0.5 leading-none">Close</span>
         <svg
@@ -314,11 +314,25 @@ export default function DynamicIndex({
           <p className="text-center text-xs leading-none font-semibold uppercase lg:text-base">
             {project.name}
           </p>
-          <div className="h-4 md:hidden" />
+          <button
+            onClick={() => setIsCredit((prev) => !prev)}
+            className="flex cursor-pointer items-center justify-center gap-0.5 text-center text-xs leading-none font-semibold uppercase lg:text-base"
+          >
+            {isCredit ? (
+              <span className="mt-0.5">Close Credits</span>
+            ) : (
+              <>
+                <span className="mt-0.5">Credits</span> <Plus />
+              </>
+            )}
+          </button>
         </div>
       </section>
 
-      <div className="fixed bottom-5 left-0 z-22 flex w-full flex-col items-center justify-center gap-4 px-4 text-white mix-blend-difference sm:bottom-7.5 md:items-end">
+      <div
+        data-active={isCredit}
+        className="fixed bottom-5 left-0 z-22 hidden w-full flex-col items-center justify-center gap-4 px-4 text-white mix-blend-difference data-[active='true']:flex sm:bottom-7.5 md:flex md:items-end"
+      >
         <button
           onClick={() => setIsCredit((prev) => !prev)}
           className="flex cursor-pointer items-center justify-center gap-0.5 text-center text-xs leading-none font-semibold uppercase lg:text-base"
@@ -465,7 +479,7 @@ export default function DynamicIndex({
 
             <div
               // data-space={project.extraInfo.length === 0}
-              className="relative z-10 row-span-2 row-start-9 w-full p-5 data-[space='true']:row-span-1 data-[space='true']:row-start-10 md:row-span-1 md:row-start-10 md:p-0"
+              className="relative z-10 row-span-2 w-full p-5 data-[space='true']:row-span-1 data-[space='true']:row-start-10 md:row-span-1 md:row-start-10 md:p-0"
             >
               <p className="text-center text-xs leading-none font-semibold uppercase lg:text-base">
                 {project.name}
