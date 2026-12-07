@@ -283,11 +283,13 @@ export default function DynamicIndex({
                     key={i}
                     onLoadedData={() => setLoaded((prev) => prev + 1)}
                     onClick={() => handleImageClick(i)}
+                    onContextMenu={(e) => e.preventDefault()}
+                    controlsList="nodownload"
+                    disablePictureInPicture
                     className="h-lvh w-full object-cover"
                     src={getMediaUrl(media)}
                     muted
                     playsInline
-                    controls
                   />
                 );
               }
@@ -410,6 +412,9 @@ export default function DynamicIndex({
 
               {isVideoMedia(selectedMedia) ? (
                 <video
+                  controlsList="nodownload noplaybackrate"
+                  disablePictureInPicture
+                  onContextMenu={(e) => e.preventDefault()}
                   src={getMediaUrl(selectedMedia)}
                   className="max-h-full max-w-full object-contain"
                   controls
