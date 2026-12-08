@@ -132,6 +132,14 @@ const ContactOverlay: React.FC<Props> = ({ activeInfo, setActiveInfo }) => {
                 filename="easton-schirra-deck.pdf"
                 label={contactData.secondAgency.pdfLabel}
               />
+
+              <Link
+                target="_blank"
+                href="https://marsblack.studio"
+                className="text font-medium"
+              >
+                Designed & Developed by Mars Black
+              </Link>
             </div>
           </div>
         </div>
