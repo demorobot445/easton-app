@@ -136,7 +136,7 @@ const ContactOverlay: React.FC<Props> = ({ activeInfo, setActiveInfo }) => {
               <Link
                 target="_blank"
                 href="https://marsblack.studio"
-                className="text font-medium"
+                className="text mt-6 font-medium"
               >
                 marsblack.studio
               </Link>
