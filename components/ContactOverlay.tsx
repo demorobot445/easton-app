@@ -138,7 +138,7 @@ const ContactOverlay: React.FC<Props> = ({ activeInfo, setActiveInfo }) => {
                 href="https://marsblack.studio"
                 className="text mt-6 font-medium"
               >
-                marsblack.studio
+                Designed and Developed by marsblack.studio
               </Link>
             </div>
           </div>
